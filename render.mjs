@@ -23,12 +23,14 @@ function statsRow(s) {
 
 // status → チップラベルの色。色だけで意味を伝えないよう必ず文字を併記する
 const STATUS_COLOR = { '運用中': 'green', 'デプロイ済み': 'blue', '公開中': 'blue', '完成': 'blue', '試作': 'gray', '開発中': 'gray' };
+// "constructor" / "toString" など Object.prototype の名前を色として拾わない（portfolio-maker から任意の status が来る）
+const statusColor = (s) => (Object.hasOwn(STATUS_COLOR, s) ? STATUS_COLOR[s] : 'gray');
 
 function projectCard(p, s) {
   return `<article class="card">
   <div class="card__head">
     <h3 class="card__title">${esc(p.title)}</h3>
-    ${p.status ? `<span class="chip" data-style="filled-1" data-color="${STATUS_COLOR[p.status] ?? 'gray'}">${esc(p.status)}</span>` : ''}
+    ${p.status ? `<span class="chip" data-style="filled-1" data-color="${statusColor(p.status)}">${esc(p.status)}</span>` : ''}
   </div>
   <p>${esc(p.summary)}</p>
   ${p.points?.length ? `<ul class="list">${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
