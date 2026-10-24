@@ -51,7 +51,8 @@ function collect(p) {
     const src = fs.readFileSync(f, 'utf8');
     codeFiles++;
     lines += src.split('\n').filter((l) => l.trim()).length;
-    if (/[\\/]tests?[\\/]|\.test\.|\.spec\./.test(f)) tests += (src.match(/^\s*(?:test|it)\(/gm) ?? []).length;
+    // プロジェクト内の相対パスで判定する（親フォルダが test/ という名前でも全ファイルをテスト扱いにしない）
+    if (/(?:^|[\\/])tests?[\\/]|\.test\.|\.spec\./.test(path.relative(target, f) || path.basename(f))) tests += (src.match(/^\s*(?:test|it)\(/gm) ?? []).length;
   }
 
   const dir = fs.statSync(target).isDirectory() ? target : path.dirname(target);
