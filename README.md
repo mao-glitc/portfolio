@@ -35,6 +35,7 @@ profile.json ──────────────┐
 npm install        # wrangler（デプロイ用）だけが入る
 npm run build      # dist/index.html を生成
 npm run deploy     # ビルドして Cloudflare Pages に公開
+node --test "test/*.test.mjs"   # render.mjs のテスト（エスケープ・リンクの絞り込みなど）
 ```
 
 `path` に書いたフォルダが手元にない場合、そのプロジェクトは数値なしで表示されます（ビルドは止まりません）。
