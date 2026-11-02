@@ -20,3 +20,6 @@ desktop.ini
 
 .dev.vars*
 !.dev.vars.example
+
+# 個人情報入りの知識ベース（デプロイ時に ask/build-kb.mjs で生成する。コミットしない）
+functions/_kb.json
